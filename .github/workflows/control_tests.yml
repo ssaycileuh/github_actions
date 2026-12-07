@@ -42,6 +42,10 @@ jobs:
 
       - name: Run tests and save output
         run: python -m pytest | tee log_pytest.txt
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Push a file to our repository
         run: |
           pwd
