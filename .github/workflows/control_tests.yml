@@ -29,6 +29,19 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      - name: Run tests and save output
+        run: python -m pytest | tee log_pytest.txt
       - name: Push a file to our repository
         run: |
           pwd
